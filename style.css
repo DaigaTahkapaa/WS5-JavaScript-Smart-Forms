@@ -1,0 +1,156 @@
+:root {
+        /*
+            :root { ... }
+            Defines CSS custom properties (variables) used across the stylesheet
+            so colors and brand values are consistent and easy to update.
+        */
+        --brand: #019dd5;
+        --danger: #c0392b;
+        --ok: #2e7d32;
+}
+/*
+    * { box-sizing: border-box; }
+    Make the box-model consistent: padding and border are included inside
+    the element's width/height. This simplifies layout calculations.
+*/
+* {
+        box-sizing: border-box;
+}
+/*
+    body { ... }
+    Set a comfortable default font stack and remove the browser default margin
+    so the page aligns cleanly with our container spacing.
+*/
+body {
+        font-family: system-ui,'Segoe UI',sans-serif;
+        margin: 0;
+}
+/*
+    .container { ... }
+    Constrains content width for readable line-lengths, centers the layout,
+    and adds horizontal padding on small screens.
+*/
+.container {
+        max-width: 680px;
+        margin: 18px auto;
+        padding: 0 14px;
+}
+/*
+    label { ... }
+    Make labels display as block-level elements so inputs stack vertically
+    and add a little spacing and emphasis.
+*/
+label {
+        display: block;
+        margin-top: 12px;
+        font-weight: 600;
+}
+/*
+    input, button { font: inherit; }
+    Ensure form controls inherit the page font so typography stays consistent.
+*/
+input, button {
+        font: inherit;
+}
+/*
+    input[type="text"], input[type="email"], input[type="password"], input[type="tel"] { ... }
+    Default input appearance: full width, comfortable padding, subtle border
+    and rounded corners.
+*/
+input[type="text"], input[type="email"], input[type="password"], input[type="tel"] {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #cfd7e6;
+        border-radius: 8px;
+        margin-top: 6px;
+}
+/*
+    input:focus { ... }
+    Visible focus styles improve accessibility by giving keyboard users a clear
+    indicator of which field is active.
+*/
+input:focus {
+        outline: 3px solid rgba(1,157,213,0.25);
+        border-color: var(--brand);
+}
+/*
+    input:invalid[aria-invalid="true"] { ... }
+    When an input is marked invalid (and aria-invalid is set), highlight it
+    with the danger color and a soft red background to draw attention.
+*/
+input:invalid[aria-invalid="true"] {
+        border-color: var(--danger);
+        background: #fff5f5;
+}
+/*
+    input:valid { ... }
+    Provide a subtle success state to indicate valid input (green border).
+*/
+input:valid {
+        border-color: #a9d6c9;
+}
+/*
+    .help { ... }
+    Style helper text in a neutral grey so it is readable but unobtrusive.
+*/
+.help {
+        color: #5b6b7c;
+}
+/*
+    .error { ... }
+    Error messages use the danger color and reserve vertical space with a
+    minimum height so layout doesn't jump when messages appear/disappear.
+*/
+.error {
+        color: var(--danger);
+        margin: 6px 0 0;
+        min-height: 1.2em;
+}
+/*
+    .visually-hidden { ... }
+    Hides content visually but keeps it accessible to screen readers.
+*/
+.visually-hidden {
+        position: absolute;
+        left: -9999px;
+}
+/*
+    #error-summary { ... }
+    Prominent container for form-level errors: pale red background with a
+    thick colored accent to the left so the summary stands out.
+*/
+#error-summary {
+        background: #fff3f3;
+        border-left: 6px solid var(--danger);
+        padding: 12px;
+        border-radius: 8px;
+        margin: 0 0 12px;
+}
+/*
+    .btn { ... }
+    Primary action button styled with the brand color, white text, and
+    slightly rounded corners.
+*/
+.btn {
+        background: var(--brand);
+        color: #fff;
+        border: 1px solid #0d4a62;
+        padding: 10px 14px;
+        border-radius: 10px;
+        margin-top: 14px;
+        cursor: pointer;
+}
+.btn-secondary {
+    /*
+        .btn-secondary { ... }
+        Secondary/neutral actions use a light, neutral background so they are
+        visually secondary to the primary brand button.
+    */
+    background: #eef2f7;
+    color: #1f2a3a;
+    border: 1px solid #cfd7e6;
+    padding: 10px 14px;
+    border-radius: 10px;
+    margin-left: 8px;
+    cursor: pointer;
+}
